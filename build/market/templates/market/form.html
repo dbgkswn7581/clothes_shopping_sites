@@ -1,0 +1,1 @@
+{% extends 'market/base.html' %}{% block body %}<p>{{ hint }}</p><form method="post">{% csrf_token %}{{ form.as_p }}<button>확인 및 제출</button></form>{% endblock %}

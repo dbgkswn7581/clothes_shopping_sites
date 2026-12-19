@@ -1,0 +1,10 @@
+<nav><a href="/">SHOP</a><a href="/?menu=rank">랭킹</a><a href="/?menu=new">신상</a><a href="/?menu=edit">기획전</a></nav>
+<form method="get"><input type="hidden" name="menu" value="{{ request.GET.menu }}">
+<label>상품명·모델·브랜드 <input name="q" value="{{ request.GET.q }}"></label>
+<label>카테고리 <input name="category" value="{{ request.GET.category }}"></label>
+{% if request.GET.menu == 'rank' %}<label>집계 <select name="span"><option value="week">주간</option><option value="month" {% if request.GET.span == 'month' %}selected{% endif %}>월간</option></select></label><label>연령 <select name="age"><option value="">전체</option><option>20대</option><option>30대</option><option>40대 이상</option></select></label>
+{% else %}<label>브랜드 <input name="brand" value="{{ request.GET.brand }}"></label><label>색상 <input name="color" value="{{ request.GET.color }}"></label><label>사이즈 <input name="size" value="{{ request.GET.size }}"></label><label>최저가 <input type="number" min="0" name="min" value="{{ request.GET.min }}"></label><label>최고가 <input type="number" min="0" name="max" value="{{ request.GET.max }}"></label><label>정렬 <select name="sort"><option value="">신상품순</option><option value="name" {% if request.GET.sort == 'name' %}selected{% endif %}>상품명순</option></select></label>{% endif %}
+<label>성별 <select name="gender"><option value="">전체</option><option>남성</option><option>여성</option></select></label>
+<label><input type="checkbox" name="fast" {% if request.GET.fast %}checked{% endif %}>빠른배송</label><button>조건 적용</button> <a href="/?menu={{ request.GET.menu|urlencode }}">초기화</a></form>
+{% if request.session.recent_search %}<form action="/search/forget/" method="post">{% csrf_token %}최근 검색 {% for term in request.session.recent_search %}<a href="/?q={{ term|urlencode }}">{{ term }}</a> <button name="term" value="{{ term }}">삭제</button>{% endfor %}<button>전체 삭제</button></form>{% endif %}
+{% if recent_items %}<aside>최근 본 상품 {% for item in recent_items %}<a href="/products/{{ item.pk }}/">{{ item.name }}</a> {% endfor %}</aside>{% endif %}
